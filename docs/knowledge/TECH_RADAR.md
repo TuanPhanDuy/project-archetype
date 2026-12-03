@@ -2,7 +2,7 @@
 
 Shared, dated knowledge for the agents: what's current, what's risky, what to adopt. Refreshed daily; merged only after human review.
 
-**Last checked:** 2026-11-22
+**Last checked:** 2026-12-03
 
 ## Action needed (security)
 
@@ -14,6 +14,7 @@ Shared, dated knowledge for the agents: what's current, what's risky, what to ad
 - PostgreSQL 2026-11-12 update (18.7, 17.12, …) — we use `postgres:17-alpine` (floating tag): re-pull to get 17.12; CVE list not verified — [postgresql.org](https://www.postgresql.org/support/security/) (2026-11-12).
 - pgjdbc CVE-2026-107314 (requireAuth, 42.7.11–42.7.13) and CVE-2026-107315 (padding leak, 42.7.4–42.7.13) — fixed in 42.7.14, which Boot 4.0.9 manages: covered, no further bump — [GHSA-rhp9-mr79-r74h](https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-rhp9-mr79-r74h), [GHSA-f64h-wr5q-3qf3](https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-f64h-wr5q-3qf3) (2026-10-07).
 - pgjdbc GHSA-hggc-j2qh-988m (CVE-2026-107313, <42.7.6) — not affected, Boot 4.0.9 manages 42.7.14 — [advisory](https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-hggc-j2qh-988m) (2026-10-07).
+- pgjdbc CVE-2026-134845 (High, TLS not enforced for some `ssl`/`service`/DataSource settings) and CVE-2026-134844 (High, catalog queries run by other roles with CREATE on search_path), <=42.7.14 — fixed in 42.7.15; archetype pins `postgresql.version` 42.7.15 (ADR 0004); services need the same bump; 7 more Low/Moderate GHSAs in 42.7.15 — [GHSA-3mrw-838h-x9j9](https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-3mrw-838h-x9j9), [GHSA-j75g-99q3-vr5c](https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-j75g-99q3-vr5c), [advisories](https://github.com/pgjdbc/pgjdbc/security/advisories) (2026-11-23).
 - pgjdbc GHSA-hcjv-f5jh-r55v (Low, unbounded SSL cert file read, <=42.7.14, no patch yet): never take `sslrootcert`/`sslcert` paths from untrusted input; set `loginTimeout` — [advisory](https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-hcjv-f5jh-r55v) (2026-10-15).
 
 ## Stack baseline
@@ -25,7 +26,7 @@ Shared, dated knowledge for the agents: what's current, what's risky, what to ad
 | Spring Boot (parent) | 4.0.9 | 4.0.10 / 4.1.3 / 4.2.0 | 4.0.10 fixes Spring Security CVE-2026-59273 (see Action needed), nothing else we use; 4.1 / 4.2 are minor upgrades, not done; [releases](https://github.com/spring-projects/spring-boot/releases) (2026-11-19) |
 | springdoc-openapi | 3.0.3 | 3.2.0 | Minor upgrade; dependabot PR #30 open. |
 | Flyway | managed by Boot (11.14.1) | 13.13.0 | Upgrade with Boot, not alone. |
-| PostgreSQL JDBC | managed (42.7.14 in Boot 4.0.9) | 42.7.14 | Latest; see Action needed for unpatched Low GHSA. |
+| PostgreSQL JDBC | 42.7.15 (pinned) | 42.7.15 | Overrides Boot-managed 42.7.14; see Action needed. |
 | Micrometer / tracing | managed | 1.18.0 / 1.8.0 | Boot 4.0.9 ships 1.16.8 / 1.6.8. |
 | OpenTelemetry OTLP exporter | 1.55.0 | 1.68.0 | Minor; pinned in pom. |
 | Mockito | 5.20.0 | 5.24.0 | Minor. |
@@ -49,3 +50,4 @@ _None recorded yet._
 - 2026-11-20 — spring.io/security: 8 new advisories (2026-11-19), incl. Spring Security CVE-2026-59273; archetype not affected, no pom change.
 - 2026-11-21 — Java4Shell (CVE-2026-114938): JVM images pinned to Temurin 25.0.5.1+2; GraalVM CE 25.0.5.1 not yet published.
 - 2026-11-22 — spring.io/security (newest still 2026-11-19), pgjdbc GHSAs (newest 2026-10-15) and Boot releases (4.0.10 / 4.1.3 / 4.2.0 confirmed latest): no new advisory, no pom change. Not checked: postgresql.org (blocked), Flyway, Testcontainers, GraalVM, OTel advisories, GitHub Actions, Claude Code changelog.
+- 2026-12-03 — spring.io/security (newest still 2026-11-19), Boot releases (4.0.10 / 4.1.3 / 4.2.0 latest) and pgjdbc GHSAs checked: pgjdbc 42.7.15 fixes two High CVEs, pinned in pom (ADR 0004). Not checked: postgresql.org, Flyway, Testcontainers, GraalVM, OTel advisories, GitHub Actions, Claude Code changelog.
