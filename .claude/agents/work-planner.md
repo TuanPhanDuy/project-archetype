@@ -29,8 +29,8 @@ agent can finish without needing another package's output first. For each packag
   an implementation package), or `devops-engineer` (CI/CD, Dockerfile, deployment config).
 - **Model** — which model the dispatched agent runs on, per `sdlc.yaml`'s
   `model_selection` (`haiku` for mechanical/pattern-following work, `sonnet` for small
-  low-risk changes, `opus` as the default and always for concurrency/security-sensitive/
-  judgment-heavy packages or anything in a `high_risk` story). This is a per-package call, not the story's overall tier —
+  low-risk changes, `opus` as the default and always for concurrency or
+  security-sensitive packages). This is a per-package call, not the story's overall tier —
   don't reach for `opus` on every package just because the story is `high_risk`, and
   don't drop to `haiku` on a package that actually needs judgment just because the story
   is otherwise simple.

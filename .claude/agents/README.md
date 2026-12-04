@@ -178,8 +178,8 @@ model) and `effort_selection` (how thorough a pass):
 | Model | Fits | Doesn't fit |
 |-------|------|--------------|
 | `haiku` | Mechanical, pattern-following work — a config/copy tweak, a CRUD endpoint mirroring an existing one 1:1, test scaffolding copied from an existing test; `fast_path` review items | Anything with real design judgment left open |
-| `sonnet` | Small, low-risk changes that still need some judgment — a contained fix in one well-tested component | Review phases; anything security-sensitive or in a `high_risk` story |
-| `opus` | The default for code — implementation/test packages, `standard` and `high_risk` review items, any item already in a 2nd+ review round | Purely mechanical packages — wastes tokens for no quality gain |
+| `sonnet` | Small, low-risk changes that still need some judgment — a contained fix in one well-tested component, docs with real content | `code-reviewer`/`security-auditor` dispatches; anything security-sensitive, concurrent or in a `high_risk` story |
+| `opus` | The default for code — implementation/test packages, `standard` and `high_risk` review items, any item already in a 2nd+ review round; always for concurrency/idempotency or security-sensitive code | Purely mechanical packages — wastes tokens for no quality gain |
 
 | Depth (`effort_selection`) | Tier | Means |
 |------|------|-------|
@@ -206,7 +206,7 @@ directly — starts from `model_selection.defaults_by_role`:
 | `solution-architect` | `opus` | `sonnet` if the design mirrors an existing component 1:1 |
 | `work-planner` | `sonnet` | `opus` for a `high_risk` story |
 | `senior-developer`, `test-engineer` | per the model table above | — |
-| `devops-engineer` | `opus` | `haiku` for a CI/config tweak |
+| `devops-engineer` | `opus` | `haiku` for a CI/config tweak touching no secrets, permissions, prod deploy or network exposure |
 | `code-reviewer`, `security-auditor` | per tier, as `/review-pr` does | — |
 | `team-lead` | `sonnet` | `haiku` for `fast_path`; `opus` for `high_risk` or a 2nd+ review round |
 

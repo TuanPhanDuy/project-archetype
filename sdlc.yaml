@@ -94,15 +94,17 @@ model_selection:
       review phases: a `fast_path` item with a small, mechanical diff.
     sonnet: >
       Small, low-risk changes that still need some judgment: a contained fix inside one
-      well-tested component, or docs with real content. Not used for review phases.
+      well-tested component, or docs with real content. Never for code-reviewer or
+      security-auditor dispatches.
     opus: >
       The default for writing code: every implementation and test package that isn't
-      clearly haiku or sonnet work, and always for concurrency/idempotency logic, anything
-      in a high_risk-classified story (see task_classification), security-sensitive code
-      (authn/authz, payment, PII), or a package whose design leaves significant judgment
-      to the implementer. For review phases: the default for `standard` and `high_risk`
-      items, and for any item (any tier) already in a 2nd+ review round per
-      `review_iteration_limit`.
+      clearly haiku or sonnet work. Always for concurrency/idempotency logic and
+      security-sensitive code (authn/authz, payment, PII); also the norm for packages in a
+      high_risk-classified story (see task_classification) or whose design leaves
+      significant judgment to the implementer. For review phases: the default for
+      `standard` and `high_risk` items, and for any item (any tier) already in a 2nd+
+      review round per `review_iteration_limit` — a recurring finding means the first
+      pass missed something, don't repeat it with a weaker model.
   rule: >
     Choose per package/dispatch, not by story tier alone — a high_risk story can still
     contain a trivial package (e.g. an OpenAPI description update) that doesn't need
@@ -122,7 +124,7 @@ model_selection:
     work-planner: { default: sonnet, opus: high_risk story }
     senior-developer: { default: per guidance above }
     test-engineer: { default: per guidance above }
-    devops-engineer: { default: opus, haiku: CI/config tweak }
+    devops-engineer: { default: opus, haiku: CI/config tweak touching no secrets, permissions, prod deploy or network exposure }
     code-reviewer: { default: per tier, as in review-pr }
     security-auditor: { default: per tier, as in review-pr }
     team-lead: { default: sonnet, haiku: fast_path, opus: high_risk or 2nd+ review round }
