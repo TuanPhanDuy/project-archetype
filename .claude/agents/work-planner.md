@@ -28,9 +28,9 @@ agent can finish without needing another package's output first. For each packag
   code, config, scripts), `test-engineer` (a standalone test suite not already bundled into
   an implementation package), or `devops-engineer` (CI/CD, Dockerfile, deployment config).
 - **Model** — which model the dispatched agent runs on, per `sdlc.yaml`'s
-  `model_selection` (`haiku` for mechanical/pattern-following work, `sonnet` as the
-  default, `opus` for concurrency/security-sensitive/judgment-heavy packages or anything
-  in a `high_risk` story). This is a per-package call, not the story's overall tier —
+  `model_selection` (`haiku` for mechanical/pattern-following work, `sonnet` for small
+  low-risk changes, `opus` as the default and always for concurrency/security-sensitive/
+  judgment-heavy packages or anything in a `high_risk` story). This is a per-package call, not the story's overall tier —
   don't reach for `opus` on every package just because the story is `high_risk`, and
   don't drop to `haiku` on a package that actually needs judgment just because the story
   is otherwise simple.
@@ -95,8 +95,8 @@ merges is the actual proof the packages were independent, not just the plan's sa
 Once everything is merged, dispatch `test-engineer` against the merged result for coverage
 spanning the whole batch — acceptance criteria that cross package boundaries usually need
 integration coverage as a set, not package-by-package. Pick this dispatch's model the same
-way (`model_selection` in `sdlc.yaml`): `sonnet` covers most batches; step up to `opus`
-only if the cross-package interactions are genuinely intricate to reason about.
+way (`model_selection` in `sdlc.yaml`): `opus` covers most batches; step down to `sonnet`
+only for a small batch with simple, well-understood interactions.
 
 Clean up every worktree/branch once merged, or once you've reported a failure that needs a
 human decision:
