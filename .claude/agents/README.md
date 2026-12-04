@@ -178,7 +178,7 @@ model) and `effort_selection` (how thorough a pass):
 | Model | Fits | Doesn't fit |
 |-------|------|--------------|
 | `haiku` | Mechanical, pattern-following work — a config/copy tweak, a CRUD endpoint mirroring an existing one 1:1, test scaffolding copied from an existing test; `fast_path` review items | Anything with real design judgment left open |
-| `sonnet` | Small, low-risk changes that still need some judgment — a contained fix in one well-tested component, docs with real content | `code-reviewer`/`security-auditor` dispatches; anything security-sensitive, concurrent or in a `high_risk` story |
+| `sonnet` | Small, low-risk changes that still need some judgment — a contained fix in one well-tested component, docs with real content | `code-reviewer`/`security-auditor` dispatches; anything security-sensitive or concurrent |
 | `opus` | The default for code — implementation/test packages, `standard` and `high_risk` review items, any item already in a 2nd+ review round; always for concurrency/idempotency or security-sensitive code | Purely mechanical packages — wastes tokens for no quality gain |
 
 | Depth (`effort_selection`) | Tier | Means |

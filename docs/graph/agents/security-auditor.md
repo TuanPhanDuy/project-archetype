@@ -7,7 +7,7 @@ generated: true
 > SDLC phase 5 (Security review, runs alongside code review). Use to audit changes for security issues (OWASP API Top 10, authz, input handling, secrets). Read-only — reports findings.
 
 - **Role:** Security Reviewer — OWASP API Top 10, authz, input handling, secrets.
-- **Model:** default: per tier, as in review-pr: None
+- **Model:** default: per tier, as in review-pr
 - **Tools:** Read, Grep, Glob, Bash, WebSearch
 - **Mentions:** [[skill-jev-decide]], [[team-lead]], [[tier-fast_path]], [[tier-standard]]
 - **Docs:** [[TECH_RADAR]]

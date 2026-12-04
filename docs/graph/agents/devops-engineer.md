@@ -7,7 +7,7 @@ generated: true
 > SDLC phase 6 (Build, Release & Operate). Use for CI/CD, GraalVM native & JVM image builds, containerization, observability, and deployment config for {{PROJECT_PURPOSE}}. Writes infra/config and runs builds.
 
 - **Role:** DevOps / Release Engineer — CI/CD, builds, containerization, observability, deploy config.
-- **Model:** default: opus, haiku: CI/config tweak touching no secrets, permissions: None, prod deploy or network exposure: None
+- **Model:** default: opus, haiku: CI/config tweak touching no secrets, permissions, prod deploy or network exposure
 - **Tools:** Read, Grep, Glob, Edit, Write, Bash, WebSearch
 - **Docs:** [[TECH_RADAR]]
 - **Source:** `.claude/agents/devops-engineer.md`

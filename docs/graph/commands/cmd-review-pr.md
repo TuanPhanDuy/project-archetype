@@ -53,8 +53,9 @@ gh pr view "$N" --json title,body,baseRefName,headRefName,url,mergeable,mergeSta
   `requirements-analyst` assigned, or the PR body/description if it states one. If neither
   says, default to `standard` rather than guessing down to `fast_path`. If `ROUND > 1`,
   treat the dispatch as at least `opus`/`high` regardless of the item's tier — see
-  `model_selection`'s opus guidance for recurring-finding rounds. Let Jev (`jev-decide` skill)
-  decide the tier from the PR diff summary; if Jev is uncertain, decide yourself and say so.
+  `model_selection`'s opus guidance for recurring-finding rounds. Let Jev (`jev-decide`
+  skill) decide the tier from the PR diff summary; if Jev is uncertain, decide yourself and
+  say so.
 
 ## 2. Review in parallel
 
