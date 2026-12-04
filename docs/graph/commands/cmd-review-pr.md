@@ -53,14 +53,15 @@ gh pr view "$N" --json title,body,baseRefName,headRefName,url,mergeable,mergeSta
   `requirements-analyst` assigned, or the PR body/description if it states one. If neither
   says, default to `standard` rather than guessing down to `fast_path`. If `ROUND > 1`,
   treat the dispatch as at least `opus`/`high` regardless of the item's tier — see
-  `model_selection`'s rule for recurring-finding rounds. Let Jev (`jev-decide` skill)
-  decide the tier from the PR diff summary; if Jev is uncertain, decide yourself and say so.
+  `model_selection`'s opus guidance for recurring-finding rounds. Let Jev (`jev-decide`
+  skill) decide the tier from the PR diff summary; if Jev is uncertain, decide yourself and
+  say so.
 
 ## 2. Review in parallel
 
 Pick the model for this dispatch from `sdlc.yaml`'s `model_selection` guidance using the
-tier from step 1 (`haiku` for `fast_path`, `sonnet` for `standard`, `opus` for `high_risk`
-or `ROUND > 1`), and the depth from `effort_selection` (`low`/`standard`/`high` by the same
+tier from step 1 (`haiku` for `fast_path`, `opus` for `standard`, `high_risk` or
+`ROUND > 1`), and the depth from `effort_selection` (`low`/`standard`/`high` by the same
 tier). Spawn both agents concurrently (single message, two Agent tool calls), **passing the
 chosen model explicitly on each `Agent` call** — don't leave it to inherit — each read-only
 and independent:

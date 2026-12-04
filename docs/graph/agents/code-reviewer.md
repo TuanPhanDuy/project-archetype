@@ -7,7 +7,7 @@ generated: true
 > SDLC phase 5 (Review). Use to review a diff/PR for correctness, convention-adherence, and simplicity before merge. Read-only — reports findings, does not edit.
 
 - **Role:** Code Reviewer — Diff review for correctness, convention-adherence, simplicity.
-- **Model:** default: per tier, as in review-pr: None
+- **Model:** default: per tier, as in review-pr
 - **Tools:** Read, Grep, Glob, Bash
 - **Mentions:** [[security-auditor]], [[team-lead]], [[tier-fast_path]], [[tier-standard]]
 - **Docs:** [[TECH_RADAR]]
