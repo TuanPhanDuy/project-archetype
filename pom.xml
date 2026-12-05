@@ -26,6 +26,8 @@
     <properties>
         <!-- Java 25 is the recommended baseline for Spring Boot 4 (virtual threads, AOT). -->
         <java.version>25</java.version>
+        <!-- Overrides Boot-managed pgjdbc 42.7.14 for its security fixes (ADR 0004). -->
+        <postgresql.version>42.7.15</postgresql.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
