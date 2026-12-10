@@ -2,7 +2,7 @@
 
 Shared, dated knowledge for the agents: what's current, what's risky, what to adopt. Refreshed daily; merged only after human review.
 
-**Last checked:** 2026-12-09
+**Last checked:** 2026-12-10
 
 ## Action needed (security)
 
@@ -53,4 +53,4 @@ _None recorded yet._
 - 2026-12-03 — spring.io/security (newest still 2026-11-19), Boot releases (4.0.10 / 4.1.3 / 4.2.0 latest) and pgjdbc GHSAs checked: pgjdbc 42.7.15 fixes two High CVEs, pinned in pom (ADR 0004). Not checked: postgresql.org, Flyway, Testcontainers, GraalVM, OTel advisories, GitHub Actions, Claude Code changelog.
 - 2026-12-04 — pgjdbc GHSA list re-read: 42.7.15 fixes six High CVEs (not two), incl. three SQL-injection-class; pin unchanged. spring.io/security (newest 2026-11-19) and Maven Central (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15 latest) checked, nothing new. Claude Code changelog read to 2.1.336 (2026-12-03): no change for agents here. Not checked: postgresql.org, NVD (blocked), Flyway, Testcontainers, GraalVM, OTel advisories, GitHub Actions; Jev source check (openrouter.ai blocked).
 - 2026-12-05 to 2026-12-08 — spring.io/security (newest 2026-11-19; Spring AI/Vault/Data Elasticsearch entries checked, no service uses them), Maven Central (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15, Spring Security 7.2.0) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.339) checked daily: nothing new, no pom change. Not checked: same gaps as 2026-12-09.
-- 2026-12-09 — Same sources rechecked (Claude Code to 2.1.340): nothing new, no pom change. Not checked: pgjdbc GHSAs/GitHub advisory API (403), postgresql.org, NVD, osv.dev, openrouter.ai (blocked, so no Jev check); Flyway, Testcontainers, GraalVM, OTel, GitHub Actions advisories.
+- 2026-12-09 to 2026-12-10 — Same sources rechecked ([spring.io/security](https://spring.io/security) newest 2026-11-19; Maven Central unchanged; Claude Code to 2.1.341): nothing new, no pom change. Not checked: pgjdbc GHSAs/GitHub advisory API (403), postgresql.org, NVD, osv.dev, openrouter.ai (blocked, so no Jev check); Flyway, Testcontainers, GraalVM, OTel, GitHub Actions advisories.
