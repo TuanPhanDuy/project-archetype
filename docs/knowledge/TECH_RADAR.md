@@ -2,7 +2,7 @@
 
 Shared, dated knowledge for the agents: what's current, what's risky, what to adopt. Refreshed daily; merged only after human review.
 
-**Last checked:** 2026-12-10
+**Last checked:** 2026-12-11
 
 ## Action needed (security)
 
@@ -25,14 +25,14 @@ Shared, dated knowledge for the agents: what's current, what's risky, what to ad
 | Spring Data JPA | managed (4.0.8) | 4.0.8 | Past CVE-2026-47834 fix (4.0.7). |
 | Spring Boot (parent) | 4.0.9 | 4.0.10 / 4.1.3 / 4.2.0 | 4.0.10 fixes Spring Security CVE-2026-59273 (see Action needed), nothing else we use; 4.1 / 4.2 are minor upgrades, not done; [releases](https://github.com/spring-projects/spring-boot/releases) (2026-11-19) |
 | springdoc-openapi | 3.0.3 | 3.2.1 | Minor upgrade; dependabot PR #30 open. |
-| Flyway | managed by Boot (11.14.1) | 13.13.0 | Upgrade with Boot, not alone. |
+| Flyway | managed by Boot (11.14.1) | 13.14.0 | Upgrade with Boot, not alone. |
 | PostgreSQL JDBC | 42.7.15 (pinned) | 42.7.15 | Overrides Boot-managed 42.7.14; see Action needed. |
 | Micrometer / tracing | managed | 1.18.0 / 1.8.0 | Boot 4.0.9 ships 1.16.8 / 1.6.8. |
 | OpenTelemetry OTLP exporter | 1.55.0 | 1.68.0 | Minor; pinned in pom. |
 | Mockito | 5.20.0 | 5.25.0 | Minor. |
 | Postgres image | 17-alpine | 17.12 | See Action needed. |
 
-Source for "latest": versions-maven-plugin report, 2026-12-04.
+Source for "latest": versions-maven-plugin report, 2026-12-04; Flyway from [Maven Central](https://repo.maven.apache.org/maven2/org/flywaydb/flyway-core/maven-metadata.xml), 2026-12-11.
 
 ## Adopt (new features worth using)
 
@@ -54,3 +54,4 @@ _None recorded yet._
 - 2026-12-04 — pgjdbc GHSA list re-read: 42.7.15 fixes six High CVEs (not two), incl. three SQL-injection-class; pin unchanged. spring.io/security (newest 2026-11-19) and Maven Central (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15 latest) checked, nothing new. Claude Code changelog read to 2.1.336 (2026-12-03): no change for agents here. Not checked: postgresql.org, NVD (blocked), Flyway, Testcontainers, GraalVM, OTel advisories, GitHub Actions; Jev source check (openrouter.ai blocked).
 - 2026-12-05 to 2026-12-08 — spring.io/security (newest 2026-11-19; Spring AI/Vault/Data Elasticsearch entries checked, no service uses them), Maven Central (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15, Spring Security 7.2.0) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.339) checked daily: nothing new, no pom change. Not checked: same gaps as 2026-12-09.
 - 2026-12-09 to 2026-12-10 — Same sources rechecked ([spring.io/security](https://spring.io/security) newest 2026-11-19; Maven Central unchanged; Claude Code to 2.1.341): nothing new, no pom change. Not checked: pgjdbc GHSAs/GitHub advisory API (403), postgresql.org, NVD, osv.dev, openrouter.ai (blocked, so no Jev check); Flyway, Testcontainers, GraalVM, OTel, GitHub Actions advisories.
+- 2026-12-11 — [spring.io/security](https://spring.io/security) (newest 2026-11-19), Maven Central (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15 unchanged; Flyway 13.14.0) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.345) checked: no new advisory, no pom change. Not checked: GitHub advisories (403), postgresql.org, NVD, osv.dev, Adoptium, openrouter.ai (blocked, so no Jev check); advisories for Flyway, Testcontainers, GraalVM, OTel, GitHub Actions.
