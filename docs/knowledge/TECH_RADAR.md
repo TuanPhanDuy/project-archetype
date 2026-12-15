@@ -2,7 +2,7 @@
 
 Shared, dated knowledge for the agents: what's current, what's risky, what to adopt. Refreshed daily; merged only after human review.
 
-**Last checked:** 2026-12-14
+**Last checked:** 2026-12-15
 
 ## Action needed (security)
 
@@ -57,4 +57,4 @@ _None recorded yet._
 - 2026-12-11 — [spring.io/security](https://spring.io/security) (newest 2026-11-19), Maven Central (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15 unchanged; Flyway 13.14.0) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.345) checked: no new advisory, no pom change. Not checked: GitHub advisories (403), postgresql.org, NVD, osv.dev, Adoptium, openrouter.ai (blocked, so no Jev check); advisories for Flyway, Testcontainers, GraalVM, OTel, GitHub Actions.
 - 2026-12-12 — versions-maven-plugin report rerun; [spring.io/security](https://spring.io/security) (newest 2026-11-19), [Maven Central](https://repo.maven.apache.org/maven2/) (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15 unchanged; OTLP exporter 1.69.0) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.346) checked: no new advisory, no pom change. Not checked: GitHub advisories (403), postgresql.org, NVD, osv.dev, Adoptium, openrouter.ai (blocked, so no Jev check); advisories for Flyway, Testcontainers, GraalVM, OTel, GitHub Actions.
 - 2026-12-13 — versions-maven-plugin report rerun; [spring.io/security](https://spring.io/security) (newest 2026-11-19), [Maven Central](https://repo.maven.apache.org/maven2/) (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15 unchanged; springdoc 3.3.0 new, minor) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (still 2.1.346) checked: no new advisory, no pom change. OTLP row corrected to Boot-managed. Not checked: GitHub advisories (403), postgresql.org, NVD, osv.dev, Adoptium, openrouter.ai (blocked, so no Jev check); advisories for Flyway, Testcontainers, GraalVM, OTel, GitHub Actions.
-- 2026-12-14 — versions-maven-plugin report rerun (unchanged); [spring.io/security](https://spring.io/security) (newest 2026-11-19), [Maven Central](https://repo.maven.apache.org/maven2/) (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15, springdoc 3.3.0 unchanged) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (still 2.1.346) checked: no new advisory, no pom change. Not checked: same gaps as 2026-12-13.
+- 2026-12-14 to 2026-12-15 — versions-maven-plugin report rerun (unchanged); [spring.io/security](https://spring.io/security) (newest 2026-11-19), [Maven Central](https://repo.maven.apache.org/maven2/) (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15, springdoc 3.3.0 unchanged) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.347, nothing for agents here) checked: no new advisory, no pom change. Not checked: same gaps as 2026-12-13.
