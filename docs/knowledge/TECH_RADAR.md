@@ -2,7 +2,7 @@
 
 Shared, dated knowledge for the agents: what's current, what's risky, what to adopt. Refreshed daily; merged only after human review.
 
-**Last checked:** 2026-12-16
+**Last checked:** 2026-12-17
 
 ## Action needed (security)
 
@@ -25,14 +25,14 @@ Shared, dated knowledge for the agents: what's current, what's risky, what to ad
 | Spring Data JPA | managed (4.0.8) | 4.0.8 | Past CVE-2026-47834 fix (4.0.7). |
 | Spring Boot (parent) | 4.0.9 | 4.0.10 / 4.1.3 / 4.2.0 | 4.0.10 fixes Spring Security CVE-2026-59273 (see Action needed), nothing else we use; 4.1 / 4.2 are minor upgrades, not done; [releases](https://github.com/spring-projects/spring-boot/releases) (2026-11-19) |
 | springdoc-openapi | 3.0.3 | 3.3.0 | Minor upgrade, not done; dependabot PR #33 (to 3.2.1) open; [Maven Central](https://repo.maven.apache.org/maven2/org/springdoc/springdoc-openapi-starter-webmvc-ui/) (3.3.0 published 2026-12-12). |
-| Flyway | managed by Boot (11.14.1) | 13.14.0 | Upgrade with Boot, not alone. |
+| Flyway | managed by Boot (11.14.1) | 13.15.0 | Upgrade with Boot, not alone. |
 | PostgreSQL JDBC | 42.7.15 (pinned) | 42.7.15 | Overrides Boot-managed 42.7.14; see Action needed. |
 | Micrometer / tracing | managed | 1.18.0 / 1.8.0 | Boot 4.0.9 ships 1.16.8 / 1.6.8. |
 | OpenTelemetry OTLP exporter | managed by Boot (1.55.0) | 1.69.0 | Minor upgrades, not done; upgrade with Boot or override `opentelemetry.version`; [Maven Central](https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-exporter-otlp/maven-metadata.xml) (2026-12-16). |
 | Mockito | 5.20.0 | 5.25.0 | Minor. |
 | Postgres image | 17-alpine | 17.12 | See Action needed. |
 
-Source for "latest": versions-maven-plugin report, 2026-12-16; Flyway from [Maven Central](https://repo.maven.apache.org/maven2/org/flywaydb/flyway-core/maven-metadata.xml), 2026-12-11.
+Source for "latest": versions-maven-plugin report and [Maven Central](https://repo.maven.apache.org/maven2/), 2026-12-17.
 
 ## Adopt (new features worth using)
 
@@ -58,3 +58,4 @@ _None recorded yet._
 - 2026-12-12 — versions-maven-plugin report rerun; [spring.io/security](https://spring.io/security) (newest 2026-11-19), [Maven Central](https://repo.maven.apache.org/maven2/) (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15 unchanged; OTLP exporter 1.69.0) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.346) checked: no new advisory, no pom change. Not checked: GitHub advisories (403), postgresql.org, NVD, osv.dev, Adoptium, openrouter.ai (blocked, so no Jev check); advisories for Flyway, Testcontainers, GraalVM, OTel, GitHub Actions.
 - 2026-12-13 — versions-maven-plugin report rerun; [spring.io/security](https://spring.io/security) (newest 2026-11-19), [Maven Central](https://repo.maven.apache.org/maven2/) (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15 unchanged; springdoc 3.3.0 new, minor) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (still 2.1.346) checked: no new advisory, no pom change. OTLP row corrected to Boot-managed. Not checked: GitHub advisories (403), postgresql.org, NVD, osv.dev, Adoptium, openrouter.ai (blocked, so no Jev check); advisories for Flyway, Testcontainers, GraalVM, OTel, GitHub Actions.
 - 2026-12-14 to 2026-12-16 — versions-maven-plugin report rerun daily (unchanged); [spring.io/security](https://spring.io/security) (newest 2026-11-19), [Maven Central](https://repo.maven.apache.org/maven2/) (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15, springdoc 3.3.0 unchanged) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.348, nothing for agents here) checked: no new advisory, no pom change. Not checked: same gaps as 2026-12-13.
+- 2026-12-17 — versions-maven-plugin report rerun; [spring.io/security](https://spring.io/security) (newest 2026-11-19), [Maven Central](https://repo.maven.apache.org/maven2/) (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15 unchanged; Flyway 13.15.0 new, major) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.351, nothing for agents here) checked: no new advisory, no pom change. Not checked: same gaps as 2026-12-13.
