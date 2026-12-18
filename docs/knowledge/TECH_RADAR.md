@@ -2,7 +2,7 @@
 
 Shared, dated knowledge for the agents: what's current, what's risky, what to adopt. Refreshed daily; merged only after human review.
 
-**Last checked:** 2026-12-11
+**Last checked:** 2026-12-18
 
 ## Action needed (security)
 
@@ -23,16 +23,16 @@ Shared, dated knowledge for the agents: what's current, what's risky, what to ad
 |------|--------|---------------|------|
 | Java | 25 | 25.0.5 (CPU Oct 2026) | [Oracle](https://www.oracle.com/uk/java/technologies/javase/25-0-5-0-3-relnotes.html) |
 | Spring Data JPA | managed (4.0.8) | 4.0.8 | Past CVE-2026-47834 fix (4.0.7). |
-| Spring Boot (parent) | 4.0.9 | 4.0.10 / 4.1.3 / 4.2.0 | 4.0.10 fixes Spring Security CVE-2026-59273 (see Action needed), nothing else we use; 4.1 / 4.2 are minor upgrades, not done; [releases](https://github.com/spring-projects/spring-boot/releases) (2026-11-19) |
-| springdoc-openapi | 3.0.3 | 3.2.1 | Minor upgrade; dependabot PR #30 open. |
-| Flyway | managed by Boot (11.14.1) | 13.14.0 | Upgrade with Boot, not alone. |
+| Spring Boot (parent) | 4.0.9 | 4.0.11 / 4.1.4 / 4.2.1 | 4.0.10 fixes Spring Security CVE-2026-59273 (see Action needed), nothing else we use; 4.0.11 has no linked advisory; 4.1 / 4.2 are minor upgrades, not done; [Maven Central](https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot/maven-metadata.xml) (4.0.11 / 4.1.4 / 4.2.1 published 2026-12-17) |
+| springdoc-openapi | 3.0.3 | 3.3.0 | Minor upgrade, not done; dependabot PR #33 (to 3.2.1) open; [Maven Central](https://repo.maven.apache.org/maven2/org/springdoc/springdoc-openapi-starter-webmvc-ui/) (3.3.0 published 2026-12-12). |
+| Flyway | managed by Boot (11.14.1) | 13.15.0 | Upgrade with Boot, not alone. |
 | PostgreSQL JDBC | 42.7.15 (pinned) | 42.7.15 | Overrides Boot-managed 42.7.14; see Action needed. |
-| Micrometer / tracing | managed | 1.18.0 / 1.8.0 | Boot 4.0.9 ships 1.16.8 / 1.6.8. |
-| OpenTelemetry OTLP exporter | 1.55.0 | 1.68.0 | Minor; pinned in pom. |
+| Micrometer / tracing | managed | 1.18.1 / 1.8.1 | Boot 4.0.9 ships 1.16.8 / 1.6.8. |
+| OpenTelemetry OTLP exporter | managed by Boot (1.55.0) | 1.69.1 | Minor upgrades, not done; upgrade with Boot or override `opentelemetry.version`; [Maven Central](https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-exporter-otlp/maven-metadata.xml) (2026-12-18). |
 | Mockito | 5.20.0 | 5.25.0 | Minor. |
 | Postgres image | 17-alpine | 17.12 | See Action needed. |
 
-Source for "latest": versions-maven-plugin report, 2026-12-04; Flyway from [Maven Central](https://repo.maven.apache.org/maven2/org/flywaydb/flyway-core/maven-metadata.xml), 2026-12-11.
+Source for "latest": versions-maven-plugin report and [Maven Central](https://repo.maven.apache.org/maven2/), 2026-12-18.
 
 ## Adopt (new features worth using)
 
@@ -40,6 +40,7 @@ _None recorded yet._
 
 ## Avoid / deprecated
 
+- Never trust `Forwarded` / `X-Forwarded-*` from clients: the edge proxy must strip both; Boot 4.2 adds `server.request.header.forwarded.*` (a minor upgrade, not done) — [Spring blog](https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults) (2026-12-17).
 - PostgreSQL 14 reaches end of life 2026-11-12 — do not target it — [postgresql.org](https://www.postgresql.org/support/security/).
 
 ## Changelog
@@ -55,3 +56,8 @@ _None recorded yet._
 - 2026-12-05 to 2026-12-08 — spring.io/security (newest 2026-11-19; Spring AI/Vault/Data Elasticsearch entries checked, no service uses them), Maven Central (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15, Spring Security 7.2.0) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.339) checked daily: nothing new, no pom change. Not checked: same gaps as 2026-12-09.
 - 2026-12-09 to 2026-12-10 — Same sources rechecked ([spring.io/security](https://spring.io/security) newest 2026-11-19; Maven Central unchanged; Claude Code to 2.1.341): nothing new, no pom change. Not checked: pgjdbc GHSAs/GitHub advisory API (403), postgresql.org, NVD, osv.dev, openrouter.ai (blocked, so no Jev check); Flyway, Testcontainers, GraalVM, OTel, GitHub Actions advisories.
 - 2026-12-11 — [spring.io/security](https://spring.io/security) (newest 2026-11-19), Maven Central (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15 unchanged; Flyway 13.14.0) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.345) checked: no new advisory, no pom change. Not checked: GitHub advisories (403), postgresql.org, NVD, osv.dev, Adoptium, openrouter.ai (blocked, so no Jev check); advisories for Flyway, Testcontainers, GraalVM, OTel, GitHub Actions.
+- 2026-12-12 — versions-maven-plugin report rerun; [spring.io/security](https://spring.io/security) (newest 2026-11-19), [Maven Central](https://repo.maven.apache.org/maven2/) (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15 unchanged; OTLP exporter 1.69.0) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.346) checked: no new advisory, no pom change. Not checked: GitHub advisories (403), postgresql.org, NVD, osv.dev, Adoptium, openrouter.ai (blocked, so no Jev check); advisories for Flyway, Testcontainers, GraalVM, OTel, GitHub Actions.
+- 2026-12-13 — versions-maven-plugin report rerun; [spring.io/security](https://spring.io/security) (newest 2026-11-19), [Maven Central](https://repo.maven.apache.org/maven2/) (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15 unchanged; springdoc 3.3.0 new, minor) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (still 2.1.346) checked: no new advisory, no pom change. OTLP row corrected to Boot-managed. Not checked: GitHub advisories (403), postgresql.org, NVD, osv.dev, Adoptium, openrouter.ai (blocked, so no Jev check); advisories for Flyway, Testcontainers, GraalVM, OTel, GitHub Actions.
+- 2026-12-14 to 2026-12-16 — versions-maven-plugin report rerun daily (unchanged); [spring.io/security](https://spring.io/security) (newest 2026-11-19), [Maven Central](https://repo.maven.apache.org/maven2/) (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15, springdoc 3.3.0 unchanged) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.348, nothing for agents here) checked: no new advisory, no pom change. Not checked: same gaps as 2026-12-13.
+- 2026-12-17 — versions-maven-plugin report rerun; [spring.io/security](https://spring.io/security) (newest 2026-11-19), [Maven Central](https://repo.maven.apache.org/maven2/) (Boot 4.0.10/4.1.3/4.2.0, pgjdbc 42.7.15 unchanged; Flyway 13.15.0 new, minor; major vs our Boot-managed 11.14.1) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.351, nothing for agents here) checked: no new advisory, no pom change. Not checked: same gaps as 2026-12-13.
+- 2026-12-18 — versions-maven-plugin report rerun; [spring.io/security](https://spring.io/security) (newest still 2026-11-19), [Maven Central](https://repo.maven.apache.org/maven2/) (Boot 4.0.11/4.1.4/4.2.1 and Spring Security 7.0.10 new 2026-12-17, no linked advisory; pgjdbc 42.7.15 unchanged) and [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (to 2.1.352, nothing for agents here) checked: no new advisory, no pom change. Forwarded-headers hardening noted under Avoid. Not checked: same gaps as 2026-12-13.
