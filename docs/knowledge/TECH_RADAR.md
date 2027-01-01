@@ -6,7 +6,7 @@ Shared, dated knowledge for the agents: what's current, what's risky, what to ad
 
 ## Action needed (security)
 
-- Spring Framework 7.0.0–7.0.11: CVE-2026-123897 (High, DoS via `DataBinder` direct field access; ≤7.0.10.1, fixed 7.0.11), CVE-2026-59451 (content-version static resources DoS), CVE-2026-123896 (FreeMarker view path traversal), CVE-2026-123889 (`AbstractPdfStamperView` disclosure) — fixed in 7.0.12 (Boot 4.0.11). No vulnerable usage found in our code, but the versions are in range: archetype bumped to Boot 4.0.11 (ADR 0005); every service gets the same bump — [CVE-2026-123897](https://spring.io/security/cve-2026-123897), [CVE-2026-59451](https://spring.io/security/cve-2026-59451) (2026-12-17).
+- Spring Framework 7.0.0–7.0.11: CVE-2026-123897 (High, DoS via `DataBinder` direct field access; ≤7.0.10.1, fixed 7.0.11), CVE-2026-59451 (content-version static resources DoS), CVE-2026-123896 (FreeMarker view path traversal), CVE-2026-123889 (`AbstractPdfStamperView` disclosure) — fixed in 7.0.12 (Boot 4.0.11). No vulnerable usage found in our code, but the versions are in range: archetype bumped to Boot 4.0.11 (ADR 0005); every service gets the same bump — [CVE-2026-123897](https://spring.io/security/cve-2026-123897), [CVE-2026-59451](https://spring.io/security/cve-2026-59451), [CVE-2026-123896](https://spring.io/security/cve-2026-123896), [CVE-2026-123889](https://spring.io/security/cve-2026-123889) (2026-12-17).
 - Spring Security 7.0.0–7.0.9: CVE-2026-59458 (resource server mixes session and bearer-token authorities) plus Authorization Server races (CVE-2026-59402/59421/59423/59448/59459), Medium/Low — fixed in 7.0.10 (Boot 4.0.11). Archetype has no Spring Security; iam-service (`oauth2-resource-server`) is affected — [CVE-2026-59458](https://spring.io/security/cve-2026-59458) (2026-12-17).
 - Not affected (checked 2027-01-01, no service uses them): Micrometer Datadog registry (CVE-2026-123887), Spring Integration, Spring LDAP, Spring Cloud, Spring AI, Spring Authorization Server advisories of 2026-12-17 — [spring.io/security](https://spring.io/security).
 - CVE-2026-47834 — Spring Data JPA 4.0.0–4.0.6 (Boot 4.0.7 ships 4.0.6) sort-expression validation bypass, Medium — fixed in Spring Data JPA 4.0.7 (Boot 4.0.8+); we bump to Boot 4.0.9; services on Boot 4.0.7 get the same bump (iam-service included, needs 4.0.10 anyway, see below) — [advisory](https://spring.io/security/cve-2026-47834) (2026-08-20), [Boot 4.0.8](https://github.com/spring-projects/spring-boot/releases/tag/v4.0.8).
@@ -25,7 +25,7 @@ Shared, dated knowledge for the agents: what's current, what's risky, what to ad
 | Tech | We use | Latest stable | Note |
 |------|--------|---------------|------|
 | Java | 25 | 25.0.5 (CPU Oct 2026) | [Oracle](https://www.oracle.com/uk/java/technologies/javase/25-0-5-0-3-relnotes.html) |
-| Spring Data | managed (2025.1.10) | 2025.1.10 | Past CVE-2026-47834 fix; Boot 4.0.11 BOM. |
+| Spring Data | managed (2025.1.10) | 2025.1.10 / 2026.1.1 | Past CVE-2026-47834 fix; 2026.x is a minor upgrade, with Boot; [Maven Central](https://repo.maven.apache.org/maven2/org/springframework/data/spring-data-bom/maven-metadata.xml) (2027-01-01). |
 | Spring Boot (parent) | 4.0.11 | 4.0.11 / 4.1.4 / 4.2.1 | 4.0.11 ships Framework 7.0.12, Security 7.0.10, pgjdbc 42.7.15 (see Action needed); 4.1 / 4.2 are minor upgrades, not done; [BOM](https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.0.11/spring-boot-dependencies-4.0.11.pom) (2026-12-17) |
 | springdoc-openapi | 3.0.3 | 3.3.1 | Minor upgrade, not done; versions-maven-plugin report 2027-01-01. |
 | Flyway | managed by Boot (11.14.1) | 13.15.0 | Upgrade with Boot, not alone. |
@@ -43,7 +43,7 @@ _None recorded yet._
 
 ## Avoid / deprecated
 
-- Never trust `Forwarded` / `X-Forwarded-*` from clients: the edge proxy must strip both; Boot 4.2 adds `server.request.header.forwarded.*` (a minor upgrade, not done) — [Spring blog](https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults) (2026-12-17).
+- Never trust `Forwarded` / `X-Forwarded-*` from clients (our guidance: strip both at the edge proxy); Boot 4.2 adds `server.request.header.forwarded.*` (a minor upgrade, not done) — [Spring blog](https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults) (2026-12-17).
 - PostgreSQL 14 reaches end of life 2026-11-12 — do not target it — [postgresql.org](https://www.postgresql.org/support/security/).
 
 ## Changelog
