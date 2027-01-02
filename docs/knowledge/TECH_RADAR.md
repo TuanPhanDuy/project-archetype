@@ -2,7 +2,7 @@
 
 Shared, dated knowledge for the agents: what's current, what's risky, what to adopt. Refreshed daily; merged only after human review.
 
-**Last checked:** 2027-01-01
+**Last checked:** 2027-01-02
 
 ## Action needed (security)
 
